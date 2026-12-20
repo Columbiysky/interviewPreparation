@@ -1,0 +1,42 @@
+{
+  "dotnet.defaultSolution": "InterviewPrep.slnx",
+  "editor.formatOnSave": true,
+  "[csharp]": {
+    "editor.defaultFormatter": "ms-dotnettools.csharp",
+    "editor.codeActionsOnSave": {
+      "source.organizeImports": "explicit"
+    }
+  },
+  "[go]": {
+    "editor.defaultFormatter": "golang.go",
+    "editor.insertSpaces": false,
+    "editor.codeActionsOnSave": {
+      "source.organizeImports": "explicit"
+    }
+  },
+  "go.useLanguageServer": true,
+  "go.formatTool": "gofmt",
+  "go.vetOnSave": "package",
+  "go.testFlags": ["-count=1"],
+  "go.toolsManagement.autoUpdate": true,
+  "gopls": {
+    "ui.semanticTokens": true
+  },
+  "files.exclude": {
+    "**/bin": true,
+    "**/obj": true,
+    "**/.vs": true
+  },
+  "search.exclude": {
+    "**/bin": true,
+    "**/obj": true,
+    "**/node_modules": true
+  },
+  "files.associations": {
+    "*.slnx": "xml",
+    "*.http": "http"
+  },
+  "terminal.integrated.env.windows": {
+    "DOTNET_CLI_TELEMETRY_OPTOUT": "1"
+  }
+}

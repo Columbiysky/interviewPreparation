@@ -1,0 +1,12 @@
+@DotnetApi_HostAddress = http://localhost:5080
+
+GET {{DotnetApi_HostAddress}}/health
+Accept: application/json
+
+###
+
+GET {{DotnetApi_HostAddress}}/api/greet/Ada
+Accept: application/json
+
+###
+

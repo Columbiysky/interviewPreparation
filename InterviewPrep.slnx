@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/dotnet-api/">
+    <Project Path="src/dotnet-api/DotnetApi.csproj" />
+  </Folder>
+  <Folder Name="/tests/" />
+  <Folder Name="/tests/dotnet-api.Tests/">
+    <Project Path="tests/dotnet-api.Tests/DotnetApi.Tests.csproj" />
+  </Folder>
+</Solution>

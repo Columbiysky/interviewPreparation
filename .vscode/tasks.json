@@ -1,0 +1,220 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "dotnet: restore",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["restore", "InterviewPrep.slnx"],
+      "problemMatcher": [],
+      "presentation": { "reveal": "silent", "panel": "shared" }
+    },
+    {
+      "label": "dotnet: build",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["build", "InterviewPrep.slnx", "-c", "Debug", "--nologo"],
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": "$msCompile",
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "dotnet: test",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["test", "InterviewPrep.slnx", "-c", "Debug", "--nologo"],
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": "$msCompile",
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "dotnet: run api",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["run", "--project", "src/dotnet-api", "--launch-profile", "http"],
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    },
+    {
+      "label": "dotnet: watch api",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["watch", "--project", "src/dotnet-api", "run", "--launch-profile", "http"],
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    },
+    {
+      "label": "dotnet: new project",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "new", "${input:dotnetTemplate}",
+        "-n", "${input:projectName}",
+        "-o", "${input:projectDir}"
+      ],
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "dotnet: add project to solution",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["sln", "InterviewPrep.slnx", "add", "${input:projectPath}"],
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "dotnet: add package",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["add", "${input:projectPath}", "package", "${input:packageName}"],
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "go: tidy",
+      "type": "process",
+      "command": "go",
+      "args": ["mod", "tidy"],
+      "options": { "cwd": "${workspaceFolder}/src/go-service" },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "go: build",
+      "type": "process",
+      "command": "go",
+      "args": ["build", "./..."],
+      "options": { "cwd": "${workspaceFolder}/src/go-service" },
+      "group": { "kind": "build", "isDefault": false },
+      "problemMatcher": "$go",
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "go: vet",
+      "type": "process",
+      "command": "go",
+      "args": ["vet", "./..."],
+      "options": { "cwd": "${workspaceFolder}/src/go-service" },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "go: test",
+      "type": "process",
+      "command": "go",
+      "args": ["test", "./...", "-count=1", "-v"],
+      "options": { "cwd": "${workspaceFolder}/src/go-service" },
+      "group": { "kind": "test", "isDefault": false },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "go: run service",
+      "type": "process",
+      "command": "go",
+      "args": ["run", "."],
+      "options": { "cwd": "${workspaceFolder}/src/go-service", "env": { "PORT": "8082" } },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    },
+    {
+      "label": "go: new module",
+      "type": "process",
+      "command": "go",
+      "args": ["mod", "init", "${input:goModulePath}"],
+      "options": { "cwd": "${workspaceFolder}/${input:goModuleDir}" },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "go: add dependency",
+      "type": "process",
+      "command": "go",
+      "args": ["get", "${input:goDependency}@${input:goDependencyVersion}"],
+      "options": { "cwd": "${workspaceFolder}/${input:goModuleDir}" },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "verify: everything",
+      "dependsOrder": "sequence",
+      "dependsOn": ["dotnet: test", "go: test"],
+      "problemMatcher": []
+    },
+    {
+      "label": "stack: up",
+      "type": "process",
+      "command": "docker",
+      "args": ["compose", "up", "-d"],
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "stack: down",
+      "type": "process",
+      "command": "docker",
+      "args": ["compose", "down", "-v"],
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "shared" }
+    }
+  ],
+  "inputs": [
+    {
+      "id": "dotnetTemplate",
+      "type": "pickString",
+      "description": "dotnet new template",
+      "options": ["webapi", "web", "console", "classlib", "worker", "grpc", "xunit", "nunit", "mstest"],
+      "default": "webapi"
+    },
+    {
+      "id": "projectName",
+      "type": "promptString",
+      "description": "Project name (namespace and .csproj name)",
+      "default": "MyNewProject"
+    },
+    {
+      "id": "projectDir",
+      "type": "promptString",
+      "description": "Output directory, relative to the repo root",
+      "default": "src/MyNewProject"
+    },
+    {
+      "id": "projectPath",
+      "type": "promptString",
+      "description": "Path to a .csproj (for sln add / package add)",
+      "default": "src/MyNewProject/MyNewProject.csproj"
+    },
+    {
+      "id": "packageName",
+      "type": "promptString",
+      "description": "NuGet package to add",
+      "default": "Microsoft.Extensions.Http.Resilience"
+    },
+    {
+      "id": "goModulePath",
+      "type": "promptString",
+      "description": "Go module path (go mod init argument)",
+      "default": "example.com/interview/new-service"
+    },
+    {
+      "id": "goModuleDir",
+      "type": "promptString",
+      "description": "Directory of the Go module, relative to the repo root",
+      "default": "src/new-service"
+    },
+    {
+      "id": "goDependency",
+      "type": "promptString",
+      "description": "Go module to add",
+      "default": "github.com/google/uuid"
+    },
+    {
+      "id": "goDependencyVersion",
+      "type": "promptString",
+      "description": "Version or 'latest'",
+      "default": "latest"
+    }
+  ]
+}

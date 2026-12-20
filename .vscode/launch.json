@@ -1,0 +1,43 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "C#: DotnetApi",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "dotnet: build",
+      "program": "${workspaceFolder}/src/dotnet-api/bin/Debug/net10.0/DotnetApi.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/src/dotnet-api",
+      "console": "internalConsole",
+      "stopAtEntry": false,
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "ASPNETCORE_URLS": "http://localhost:5080"
+      },
+      "serverReadyAction": {
+        "action": "openExternally",
+        "pattern": "\\bNow listening on:\\s+(https?://\\S+)",
+        "uriFormat": "%s/health"
+      }
+    },
+    {
+      "name": "Go: go-service",
+      "type": "go",
+      "request": "launch",
+      "mode": "auto",
+      "program": "${workspaceFolder}/src/go-service",
+      "preLaunchTask": "go: build",
+      "env": {
+        "PORT": "8082"
+      }
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Both services",
+      "configurations": ["C#: DotnetApi", "Go: go-service"],
+      "stopAll": true
+    }
+  ]
+}
